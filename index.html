@@ -1,0 +1,351 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Портфолио | AI Creative</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg:#160b29;
+  --panel:#24113d;
+  --pink:#ed1766;
+  --purple:#7736b5;
+  --text:#f8f2ff;
+  --muted:#b9a9ca;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Manrope,sans-serif;
+  background:radial-gradient(ellipse at 75% 10%,#48206f 0%,transparent 40%),var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+header{
+  position:fixed;top:0;left:0;width:100%;z-index:20;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:22px 6%;
+  background:#160b29b8;backdrop-filter:blur(18px);
+  border-bottom:1px solid #ffffff15;
+}
+.logo{font-weight:800;letter-spacing:3px;font-size:18px}
+.logo span{color:var(--pink)}
+nav{display:flex;gap:27px;font-size:12px;color:var(--muted)}
+nav a:hover{color:white}
+.menu{display:none;background:none;border:0;color:white;font-size:25px}
+.hero{
+  min-height:100vh;padding:150px 8% 80px;
+  display:grid;grid-template-columns:1fr 1fr;align-items:center;
+  position:relative;overflow:hidden;
+}
+.eyebrow{font-size:11px;letter-spacing:4px;color:#ff6ca4;text-transform:uppercase}
+h1{font-size:clamp(42px,6vw,78px);line-height:1.06;margin:25px 0}
+h1 span{color:#ed4a91}
+.lead{color:var(--muted);line-height:1.9;max-width:490px;font-size:15px}
+.actions{display:flex;gap:14px;margin-top:35px;flex-wrap:wrap}
+.btn{
+  padding:15px 23px;border:1px solid #ffffff38;
+  display:inline-block;font-size:12px;letter-spacing:1px;
+  transition:.3s;
+}
+.btn.primary{background:var(--pink);border-color:var(--pink)}
+.btn:hover{transform:translateY(-4px);box-shadow:0 10px 35px #ed176655}
+.visual{height:480px;position:relative;display:grid;place-items:center}
+.orbit{
+  width:min(390px,75vw);aspect-ratio:1;border:1px solid #d9a7ff35;
+  border-radius:50%;position:absolute;animation:spin 24s linear infinite;
+}
+.orbit:before,.orbit:after{
+  content:"";position:absolute;border:1px solid #ed4a9150;
+  border-radius:50%;inset:35px;transform:rotateX(65deg);
+}
+.orbit:after{inset:70px;transform:rotateY(65deg)}
+.bloom{
+  width:250px;height:250px;position:relative;
+  filter:drop-shadow(0 0 40px #b13bdb80);
+  animation:float 5s ease-in-out infinite;
+}
+.petal{
+  position:absolute;width:115px;height:175px;left:68px;top:38px;
+  border-radius:80% 20% 70% 30%;
+  transform-origin:50% 85%;
+  background:radial-gradient(ellipse at 30% 25%,#ffc0f5,#bd48e8 40%,#54218f 75%,#21103e);
+  box-shadow:inset -12px -15px 25px #180b3b80,inset 5px 5px 15px #fff5;
+}
+.petal:nth-child(1){transform:rotate(0deg) translateY(-40px)}
+.petal:nth-child(2){transform:rotate(60deg) translateY(-40px)}
+.petal:nth-child(3){transform:rotate(120deg) translateY(-40px)}
+.petal:nth-child(4){transform:rotate(180deg) translateY(-40px)}
+.petal:nth-child(5){transform:rotate(240deg) translateY(-40px)}
+.petal:nth-child(6){transform:rotate(300deg) translateY(-40px)}
+.core{
+  position:absolute;left:95px;top:95px;width:60px;height:60px;
+  border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff,#ff7cd4 25%,#8225ba 70%);
+  box-shadow:0 0 50px #ff65c9;
+}
+.visual:before{
+  content:"";position:absolute;width:350px;height:350px;
+  background:#9b37e7;filter:blur(110px);opacity:.3;border-radius:50%;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{50%{transform:translateY(-17px) rotate(5deg)}}
+section{padding:110px 8%;scroll-margin-top:75px}
+.section-top{display:flex;justify-content:space-between;align-items:end;margin-bottom:45px;gap:20px}
+.section-top h2{font-size:clamp(30px,4vw,48px)}
+.section-top p{color:var(--muted);font-size:12px;max-width:300px;line-height:1.7}
+.number{color:var(--pink);font-size:12px;letter-spacing:3px;margin-bottom:15px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.card{
+  padding:28px;background:linear-gradient(145deg,#ffffff12,#ffffff04);
+  border:1px solid #ffffff20;min-height:220px;
+  transition:.35s;position:relative;overflow:hidden;
+}
+.card:hover{transform:translateY(-7px);border-color:#ed4a91}
+.card .tag{font-size:10px;color:#ff77ac;letter-spacing:2px;text-transform:uppercase}
+.card h3{font-size:21px;margin:23px 0 12px}
+.card p{font-size:13px;line-height:1.8;color:var(--muted)}
+.card .arrow{position:absolute;right:25px;bottom:22px;color:#ff65a0}
+.services{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.service{
+  border-top:1px solid #ffffff35;padding:27px 5px;
+  display:grid;grid-template-columns:55px 1fr;gap:15px;
+}
+.service .icon{font-size:25px;color:#ed4a91}
+.service h3{margin-bottom:9px;font-size:19px}
+.service p{color:var(--muted);font-size:13px;line-height:1.8}
+.price{font-size:31px;font-weight:800;margin:20px 0}
+.price small{font-size:12px;color:var(--muted);font-weight:400}
+.price-card{min-height:390px}
+.price-card ul{list-style:none;color:var(--muted);font-size:13px;line-height:2.2;margin:20px 0}
+.price-card li:before{content:"✦ ";color:var(--pink)}
+.featured{border-color:var(--pink);background:linear-gradient(145deg,#76245155,#ffffff08)}
+.about{
+  display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;
+}
+.about-visual{
+  min-height:330px;border:1px solid #ffffff25;
+  background:radial-gradient(circle at center,#7933a7,#29133e 65%);
+  display:grid;place-items:center;text-align:center;padding:30px;
+}
+.about-visual strong{font-size:40px;letter-spacing:5px}
+.about p{color:var(--muted);font-size:14px;line-height:2;margin:18px 0}
+.quote{color:#fff!important;font-size:19px!important;border-left:2px solid var(--pink);padding-left:20px}
+.contact{
+  text-align:center;background:radial-gradient(ellipse at center,#54206e,#160b29 70%);
+}
+.contact h2{font-size:clamp(35px,5vw,60px);margin:25px 0}
+footer{
+  padding:30px 8%;border-top:1px solid #ffffff20;
+  display:flex;justify-content:space-between;color:var(--muted);font-size:11px;
+}
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .7s,transform .7s}
+.reveal.show{opacity:1;transform:none}
+@media(max-width:760px){
+  header{padding:17px 5%}
+  nav{display:none;position:absolute;top:65px;left:0;width:100%;padding:25px;background:#1b0d2d;flex-direction:column}
+  nav.open{display:flex}
+  .menu{display:block}
+  .hero{grid-template-columns:1fr;padding:130px 7% 45px;text-align:center}
+  .lead{margin:auto}
+  .actions{justify-content:center}
+  .visual{height:340px;grid-row:1}
+  .bloom{transform:scale(.78)}
+  .orbit{width:280px}
+  section{padding:75px 7%}
+  .section-top{display:block}
+  .section-top p{margin-top:15px}
+  .grid{grid-template-columns:1fr}
+  .services{grid-template-columns:1fr}
+  .about{grid-template-columns:1fr;gap:25px}
+  .about-visual{min-height:230px}
+  footer{gap:15px;flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#home">AI<span>.</span>PORTFOLIO</a>
+  <nav id="nav">
+    <a href="#work">ПОРТФОЛИО</a>
+    <a href="#services">УСЛУГИ</a>
+    <a href="#prices">ЦЕНЫ</a>
+    <a href="#about">ОБО МНЕ</a>
+    <a href="#contact">КОНТАКТЫ</a>
+  </nav>
+  <button class="menu" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-text reveal">
+    <div class="eyebrow">AI CREATIVE · DIGITAL PROJECTS</div>
+    <h1>Идеи.<br>Визуал.<br><span>Возможности.</span></h1>
+    <p class="lead">Создаю визуальный контент, тексты и цифровые решения с помощью нейросетей. От идеи до готового проекта.</p>
+    <div class="actions">
+      <a class="btn primary" href="#work">СМОТРЕТЬ РАБОТЫ ↗</a>
+      <a class="btn" href="#contact">ОБСУДИТЬ ПРОЕКТ</a>
+    </div>
+  </div>
+  <div class="visual">
+    <div class="orbit"></div>
+    <div class="bloom">
+      <i class="petal"></i><i class="petal"></i><i class="petal"></i>
+      <i class="petal"></i><i class="petal"></i><i class="petal"></i>
+      <i class="core"></i>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="section-top reveal">
+    <div><div class="number">01 / SELECTED WORKS</div><h2>Избранные проекты</h2></div>
+    <p>Разные форматы, объединённые вниманием к идее, эстетике и деталям.</p>
+  </div>
+  <div class="grid">
+    <a class="card reveal" href="#visual-work">
+      <span class="tag">01 · VISUAL</span><h3>Визуальный контент</h3>
+      <p>Предметная AI-съёмка, визуальные концепции и изображения для брендов.</p><span class="arrow">↗</span>
+    </a>
+    <a class="card reveal" href="#texts">
+      <span class="tag">02 · COPYWRITING</span><h3>Тексты</h3>
+      <p>Авторские, продающие и вовлекающие публикации для разных задач.</p><span class="arrow">↗</span>
+    </a>
+    <a class="card reveal" href="#videos">
+      <span class="tag">03 · MOTION</span><h3>Видео</h3>
+      <p>Короткие видеоролики, созданные с помощью AI-инструментов.</p><span class="arrow">↗</span>
+    </a>
+    <a class="card reveal" href="#presentations">
+      <span class="tag">04 · PRESENTATIONS</span><h3>Презентации</h3>
+      <p>Структура, визуальная подача и оформление информации.</p><span class="arrow">↗</span>
+    </a>
+    <a class="card reveal" href="#sites">
+      <span class="tag">05 · WEB</span><h3>Сайты</h3>
+      <p>Концепция, тексты, дизайн и разработка веб-страниц.</p><span class="arrow">↗</span>
+    </a>
+    <a class="card reveal" href="#bots">
+      <span class="tag">06 · AUTOMATION</span><h3>Telegram-боты</h3>
+      <p>Идея, сценарии, структура и настройка чат-ботов.</p><span class="arrow">↗</span>
+    </a>
+  </div>
+</section>
+
+<section id="visual-work">
+  <div class="section-top reveal">
+    <div><div class="number">02 / VISUAL CONTENT</div><h2>Визуальные проекты</h2></div>
+    <p>Учебные серии и творческие эксперименты с AI-визуалом.</p>
+  </div>
+  <div class="grid">
+    <article class="card reveal"><span class="tag">УЧЕБНЫЙ ПРОЕКТ</span><h3>Книжный магазин</h3><p>Предметная съёмка. Серия изображений для книжного продукта.</p></article>
+    <article class="card reveal"><span class="tag">УЧЕБНЫЙ ПРОЕКТ</span><h3>SORO</h3><p>Предметная AI-съёмка для вымышленного бренда диффузоров.</p></article>
+    <article class="card reveal"><span class="tag">УЧЕБНЫЙ ПРОЕКТ</span><h3>Anisa</h3><p>Визуальная концепция и предметная съёмка для бренда одежды.</p></article>
+  </div>
+</section>
+
+<section id="texts">
+  <div class="section-top reveal"><div><div class="number">03 / WORDS</div><h2>Работа с текстами</h2></div></div>
+  <div class="grid">
+    <article class="card reveal"><span class="tag">ЛИЧНЫЙ ПРОЕКТ</span><h3>Книжный отзыв</h3><p>Авторский отзыв о книге «Стоунер». Личное восприятие и редактура.</p></article>
+    <article class="card reveal"><span class="tag">УЧЕБНЫЙ ПРОЕКТ</span><h3>Пост для кондитера</h3><p>Юмористический продающий текст для домашней кондитерской.</p></article>
+    <article class="card reveal"><span class="tag">УЧЕБНЫЙ ПРОЕКТ</span><h3>Пост для строителя</h3><p>Вовлекающая публикация с практичным советом для аудитории.</p></article>
+  </div>
+</section>
+
+<section id="videos">
+  <div class="section-top reveal"><div><div class="number">04 / MOTION</div><h2>Видеопроекты</h2></div><p>AI-видео и монтаж. Учебные проекты.</p></div>
+  <div class="grid">
+    <article class="card reveal"><span class="tag">SEEDANCE</span><h3>Видео 01</h3><p>Создание видеоряда с помощью нейросети Seedance.</p></article>
+    <article class="card reveal"><span class="tag">SEEDANCE</span><h3>Видео 02</h3><p>Эксперимент с генерацией движения и визуальной подачей.</p></article>
+    <article class="card reveal"><span class="tag">KLING · CAPCUT</span><h3>Видео 03</h3><p>Генерация в Kling и последующий монтаж в CapCut.</p></article>
+  </div>
+</section>
+
+<section id="presentations">
+  <div class="section-top reveal"><div><div class="number">05 / PRESENTATIONS</div><h2>Презентации</h2></div></div>
+  <div class="grid">
+    <article class="card reveal"><span class="tag">КОММЕРЧЕСКИЙ ЗАКАЗ</span><h3>BRICS University</h3><p>Презентация для Университета Здоровья БРИКС. Инструменты: Claude и GPT.</p></article>
+  </div>
+</section>
+
+<section id="sites">
+  <div class="section-top reveal"><div><div class="number">06 / WEB DESIGN</div><h2>Сайты</h2></div></div>
+  <div class="grid">
+    <a class="card reveal" href="https://delightful-lokum-ff95a9.netlify.app/" target="_blank"><span class="tag">УЧЕБНЫЙ ПРОЕКТ</span><h3>Sadim</h3><p>Сайт-концепция для бренда скромной женской одежды.</p><span class="arrow">↗</span></a>
+    <a class="card reveal" href="https://ephemeral-melba-39ce14.netlify.app/" target="_blank"><span class="tag">УЧЕБНЫЙ ПРОЕКТ</span><h3>VELAR</h3><p>Многостраничный сайт архитектурно-строительной компании.</p><span class="arrow">↗</span></a>
+  </div>
+</section>
+
+<section id="bots">
+  <div class="section-top reveal"><div><div class="number">07 / CHATBOTS</div><h2>Telegram-боты</h2></div></div>
+  <div class="grid">
+    <a class="card reveal" href="https://t.me/banooochkabot" target="_blank"><span class="tag">УЧЕБНЫЙ ПРОЕКТ</span><h3>Баночка идей</h3><p>Telegram-бот с идеями для творчества, отдыха, саморазвития и заботы о себе. GPT и PuzzleBot.</p><span class="arrow">↗</span></a>
+  </div>
+</section>
+
+<section id="services">
+  <div class="section-top reveal"><div><div class="number">08 / WHAT I DO</div><h2>Чем могу помочь</h2></div><p>Цифровые материалы и решения для задач бизнеса.</p></div>
+  <div class="services">
+    <div class="service reveal"><div class="icon">✳</div><div><h3>AI-визуал</h3><p>Предметные изображения, визуал для соцсетей, карточки товаров и обложки.</p></div></div>
+    <div class="service reveal"><div class="icon">✳</div><div><h3>Тексты и презентации</h3><p>Публикации, тексты для брендов, презентации, гайды и чек-листы.</p></div></div>
+    <div class="service reveal"><div class="icon">✳</div><div><h3>Создание сайтов</h3><p>Концепция, структура, тексты, визуальное оформление и разработка.</p></div></div>
+    <div class="service reveal"><div class="icon">✳</div><div><h3>Telegram-боты</h3><p>Сценарии, структура, контент и настройка в конструкторах.</p></div></div>
+  </div>
+</section>
+
+<section id="prices">
+  <div class="section-top reveal"><div><div class="number">09 / PRICING</div><h2>Пакеты и цены</h2></div><p>Стартовые предложения для первых заказов.</p></div>
+  <div class="grid">
+    <article class="card price-card reveal"><span class="tag">START</span><h3>Старт</h3><div class="price">1 500 ₽</div><ul><li>3 AI-изображения</li><li>2 текста для публикаций</li><li>Единая стилистика</li><li>1 круг правок</li><li>3–5 рабочих дней</li></ul></article>
+    <article class="card price-card featured reveal"><span class="tag">POPULAR</span><h3>Основной</h3><div class="price">4 500 ₽</div><ul><li>7 AI-изображений</li><li>5 текстов для публикаций</li><li>Контент-план на 2 недели</li><li>Презентация до 5 слайдов</li><li>1 круг правок</li><li>5–7 рабочих дней</li></ul></article>
+    <article class="card price-card reveal"><span class="tag">FULL</span><h3>Под ключ</h3><div class="price">12 000 ₽</div><ul><li>10 AI-изображений</li><li>8 текстов для публикаций</li><li>Контент-план на месяц</li><li>Презентация до 7 слайдов</li><li>2 круга правок</li><li>10–14 рабочих дней</li></ul></article>
+  </div>
+  <p style="color:var(--muted);font-size:12px;line-height:1.8;margin-top:25px">Сайты и Telegram-боты рассчитываются отдельно. Цены действуют для первых 3–5 заказов. Полная переделка согласованной работы оплачивается отдельно.</p>
+</section>
+
+<section id="about">
+  <div class="about">
+    <div class="about-visual reveal"><strong>CREATE<br><span style="color:#ff65a0">YOUR</span><br>IDEAS</strong></div>
+    <div class="reveal">
+      <div class="number">10 / ABOUT ME</div>
+      <h2 style="font-size:40px">Создаю. Изучаю. Развиваюсь.</h2>
+      <p>Я изучаю возможности нейросетей и применяю их для решения творческих и практических задач. Работаю с визуальным контентом, текстами, презентациями, сайтами и Telegram-ботами.</p>
+      <p>Мне интересно не просто использовать новые инструменты, а понимать, как с их помощью создавать решения, которые приносят пользу бизнесу.</p>
+      <p>Я открыта к новым нишам, идеям и нестандартным задачам. В работе ценю продуманность, эстетику, последовательность и внимание к деталям.</p>
+      <p class="quote">Технологии дают возможности. Идеи определяют направление. А внимание к деталям превращает результат в решение.</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="number">11 / CONTACT</div>
+  <h2>Есть идея?<br><span style="color:#ed4a91">Давайте обсудим.</span></h2>
+  <p class="lead" style="margin:auto">Открыта к интересным задачам и новым проектам.</p>
+  <div class="actions" style="justify-content:center">
+    <a class="btn primary" href="https://t.me/" target="_blank">НАПИСАТЬ В TELEGRAM ↗</a>
+  </div>
+</section>
+</main>
+
+<footer><span>AI.PORTFOLIO © 2026</span><span>CREATIVE · VISUAL · DIGITAL</span></footer>
+
+<script>
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('show');
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+document.querySelectorAll('nav a').forEach(a=>{
+  a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open'));
+});
+</script>
+</body>
+</html>
